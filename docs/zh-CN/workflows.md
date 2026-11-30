@@ -308,7 +308,7 @@ sequenceDiagram
     end
 ```
 
-**下载的脚本**（例如 `.ps1`）：所有路径和包名都按 PowerShell / sh 的正确语法放在单引号中；某个目录出错时会继续处理其余目录，最后列出出错的目录。
+**下载的脚本**（例如 `.ps1`）：所有路径和包名都按 PowerShell / sh 的正确语法放在单引号中；某个目录出错时会继续处理其余目录，最后列出出错的目录。在 macOS / Linux 上，请先运行 `chmod +x libpack-update.sh`（或直接 `sh libpack-update.sh`）；在 Windows 上，如果脚本被阻止，请在该 PowerShell 窗口中运行 `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass`。
 
 ```powershell
 # libpack update plan - generated 2026-11-07T…

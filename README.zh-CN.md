@@ -21,7 +21,14 @@
 
 ## 快速开始
 
-**要求：** Go ≥ 1.23，Node.js ≥ 20。
+**要求：** Go ≥ 1.23，Node.js ≥ 20。可用以下命令检查：
+
+```sh
+go version
+node -v
+```
+
+### Windows（PowerShell）
 
 ```powershell
 git clone <url>/libpack-guard.git
@@ -29,7 +36,7 @@ cd libpack-guard
 
 # 1. 构建 pkgscan 代理
 cd agent
-.\build.ps1            # macOS / Linux: ./build.sh
+.\build.ps1
 
 # 2. 运行界面
 cd ..\ui
@@ -37,6 +44,32 @@ npm install
 npm run build
 npm run start          # 打开 http://127.0.0.1:7788
 ```
+
+如果 PowerShell 提示 *"running scripts is disabled on this system"*，先只为当前窗口允许运行脚本，再重新运行 `.\build.ps1`：
+
+```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+```
+
+### macOS / Linux
+
+```sh
+git clone <url>/libpack-guard.git
+cd libpack-guard
+
+# 1. 构建 pkgscan 代理
+cd agent
+chmod +x build.sh      # 只需一次，例如以 ZIP 下载源码后
+./build.sh             # 或：sh build.sh
+
+# 2. 运行界面
+cd ../ui
+npm install
+npm run build
+npm run start          # 打开 http://127.0.0.1:7788
+```
+
+> 从 **更新** 页面下载的 `libpack-update.sh` 同样需要先执行 `chmod +x libpack-update.sh` 再运行 `./libpack-update.sh`（或直接 `sh libpack-update.sh`）。在 Windows 上，`libpack-update.ps1` 可能也需要上面的 `Set-ExecutionPolicy` 命令。
 
 然后：**设置** → 添加包含项目的目录 → **保存并立即扫描** → 查看 **概览**。进入 **安全** 页面，点击 **使用 OSV.dev 检查**。
 

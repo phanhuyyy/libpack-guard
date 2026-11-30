@@ -21,7 +21,14 @@ Mọi thứ chạy **cục bộ** (`127.0.0.1`), không cần tài khoản và k
 
 ## Bắt đầu nhanh
 
-**Yêu cầu:** Go ≥ 1.23 và Node.js ≥ 20.
+**Yêu cầu:** Go ≥ 1.23 và Node.js ≥ 20. Kiểm tra bằng:
+
+```sh
+go version
+node -v
+```
+
+### Windows (PowerShell)
 
 ```powershell
 git clone <url>/libpack-guard.git
@@ -29,7 +36,7 @@ cd libpack-guard
 
 # 1. Build agent pkgscan
 cd agent
-.\build.ps1            # macOS / Linux: ./build.sh
+.\build.ps1
 
 # 2. Chạy giao diện
 cd ..\ui
@@ -37,6 +44,32 @@ npm install
 npm run build
 npm run start          # mở http://127.0.0.1:7788
 ```
+
+Nếu PowerShell báo *"running scripts is disabled on this system"*, cho phép chạy script trong cửa sổ hiện tại rồi chạy lại `.\build.ps1`:
+
+```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+```
+
+### macOS / Linux
+
+```sh
+git clone <url>/libpack-guard.git
+cd libpack-guard
+
+# 1. Build agent pkgscan
+cd agent
+chmod +x build.sh      # cần một lần, ví dụ khi tải mã nguồn dạng ZIP
+./build.sh             # hoặc: sh build.sh
+
+# 2. Chạy giao diện
+cd ../ui
+npm install
+npm run build
+npm run start          # mở http://127.0.0.1:7788
+```
+
+> Script `libpack-update.sh` tải về từ tab **Cập nhật** cũng cần `chmod +x libpack-update.sh` trước khi chạy `./libpack-update.sh` (hoặc chạy bằng `sh libpack-update.sh`). Trên Windows, `libpack-update.ps1` có thể cần lệnh `Set-ExecutionPolicy` như trên.
 
 Sau đó: **Cài đặt** → thêm thư mục chứa dự án → **Lưu và quét ngay** → xem **Tổng quan**. Sang tab **Bảo mật** và bấm **Kiểm tra với OSV.dev**.
 
