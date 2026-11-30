@@ -23,7 +23,14 @@ Everything runs **locally** (`127.0.0.1`) — no account, no server. The network
 
 ## Quick start
 
-**Requirements:** Go ≥ 1.23 and Node.js ≥ 20.
+**Requirements:** Go ≥ 1.23 and Node.js ≥ 20. Check with:
+
+```sh
+go version
+node -v
+```
+
+### Windows (PowerShell)
 
 ```powershell
 git clone <url>/libpack-guard.git
@@ -31,7 +38,7 @@ cd libpack-guard
 
 # 1. Build the pkgscan agent
 cd agent
-.\build.ps1            # macOS / Linux: ./build.sh
+.\build.ps1
 
 # 2. Run the UI
 cd ..\ui
@@ -39,6 +46,32 @@ npm install
 npm run build
 npm run start          # open http://127.0.0.1:7788
 ```
+
+If PowerShell says *"running scripts is disabled on this system"*, allow scripts for the current window only, then run `.\build.ps1` again:
+
+```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+```
+
+### macOS / Linux
+
+```sh
+git clone <url>/libpack-guard.git
+cd libpack-guard
+
+# 1. Build the pkgscan agent
+cd agent
+chmod +x build.sh      # needed once, e.g. after downloading the source as a ZIP
+./build.sh             # or: sh build.sh
+
+# 2. Run the UI
+cd ../ui
+npm install
+npm run build
+npm run start          # open http://127.0.0.1:7788
+```
+
+> The `libpack-update.sh` script downloaded from the **Updates** tab also needs `chmod +x libpack-update.sh` before `./libpack-update.sh` (or run it with `sh libpack-update.sh`). On Windows, `libpack-update.ps1` may need the same `Set-ExecutionPolicy` command as above.
 
 Then: **Settings** → add the folders that contain your projects → **Save & scan now** → look at **Overview**. Go to **Security** and click **Check with OSV.dev**.
 

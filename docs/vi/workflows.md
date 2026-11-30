@@ -308,7 +308,7 @@ sequenceDiagram
     end
 ```
 
-**Script tải về** (ví dụ `.ps1`): mọi đường dẫn và tên package đều được đặt trong nháy đơn đúng cú pháp PowerShell / sh, thư mục nào lỗi thì vẫn chạy tiếp các thư mục còn lại, và cuối cùng liệt kê các thư mục lỗi.
+**Script tải về** (ví dụ `.ps1`): mọi đường dẫn và tên package đều được đặt trong nháy đơn đúng cú pháp PowerShell / sh, thư mục nào lỗi thì vẫn chạy tiếp các thư mục còn lại, và cuối cùng liệt kê các thư mục lỗi. Trên macOS / Linux, chạy `chmod +x libpack-update.sh` trước (hoặc `sh libpack-update.sh`); trên Windows, nếu script bị chặn, chạy `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass` trong cửa sổ PowerShell đó.
 
 ```powershell
 # libpack update plan - generated 2026-11-07T…

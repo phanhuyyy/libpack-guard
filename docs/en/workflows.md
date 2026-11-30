@@ -308,7 +308,7 @@ sequenceDiagram
     end
 ```
 
-**Downloaded scripts** (e.g. `.ps1`): every path and package name is wrapped in single quotes using correct PowerShell / sh syntax, a failing folder does not stop the remaining folders, and the failed folders are listed at the end.
+**Downloaded scripts** (e.g. `.ps1`): every path and package name is wrapped in single quotes using correct PowerShell / sh syntax, a failing folder does not stop the remaining folders, and the failed folders are listed at the end. On macOS / Linux, run `chmod +x libpack-update.sh` first (or `sh libpack-update.sh`); on Windows, if scripts are blocked, run `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass` in that PowerShell window.
 
 ```powershell
 # libpack update plan - generated 2026-11-07T…
